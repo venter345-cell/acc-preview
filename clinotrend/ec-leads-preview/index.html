@@ -231,7 +231,7 @@
 
     <p class="lead">The booking-confirmed and message-sent pages look the same as live. The change sits in the background: after someone books or sends a message, the site can pass their email and phone to Google in a hashed form, so Ads can match leads more accurately. No clinical information is included.</p>
 
-    <p class="muted">Live pages cannot be shown in a frame from this host (the live site blocks embedding). The left side is a screenshot of the current live page. The right side is the new preview, live in a frame. Open either side in a new tab if you want to scroll the full page.</p>
+    <p class="muted">Live pages cannot be shown in a frame from this host (the live site blocks embedding). The left side is a screenshot of the current live page. The right side is the new preview, live in a frame. The amber "Preview: nothing was sent" bar on the right appears only in preview builds and will not be on the live site. Open either side in a new tab if you want to scroll the full page.</p>
 
     <section class="compare" id="booking">
       <div class="compare-head">
@@ -251,7 +251,7 @@
         <div class="pane">
           <div class="pane-label"><span>New preview</span><span>Right</span></div>
           <div class="frame" id="booking-new">
-            <iframe id="booking-iframe" title="Preview booking confirmed" src="site/booking-confirmed/?service=class-2"></iframe>
+            <iframe id="booking-iframe" title="Preview booking confirmed" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" src="site/booking-confirmed/?service=class-2"></iframe>
           </div>
         </div>
       </div>
@@ -279,7 +279,7 @@
         <div class="pane">
           <div class="pane-label"><span>New preview</span><span>Right</span></div>
           <div class="frame" id="message-new">
-            <iframe id="message-iframe" title="Preview message sent" src="site/message-sent/"></iframe>
+            <iframe id="message-iframe" title="Preview message sent" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" src="site/message-sent/"></iframe>
           </div>
         </div>
       </div>
@@ -298,7 +298,7 @@
           <ul class="plain">
             <li>Email address</li>
             <li>Phone number, in international form (for example +27…)</li>
-            <li>Hashed by Google’s tag, not shown in the page URL, and not placed in ordinary event parameters</li>
+            <li>Hashed by Google's tag, not shown in the page URL, and not placed in ordinary event parameters</li>
           </ul>
         </div>
         <div>
@@ -307,7 +307,7 @@
             <li>Name</li>
             <li>Any clinical notes or medical history</li>
             <li>ID numbers, licence numbers, or SACAA form answers</li>
-            <li>Appointment comments or “what to bring” details</li>
+            <li>Appointment comments or "what to bring" details</li>
           </ul>
         </div>
       </div>
@@ -437,7 +437,7 @@
             'No stash yet. On the real site this means the thank-you page would fire the',
             'conversion event without user_data (for example if someone opened the page directly).',
             '',
-            'Press “1. Stash contact details” first to see the set user_data call.'
+            'Press "1. Stash contact details" first to see the set user_data call.'
           ]);
           return;
         }
@@ -448,7 +448,7 @@
           '',
           'gtag("set", "user_data", ' + JSON.stringify(payload) + ')',
           '',
-          'Google’s tag would hash email and phone before they leave the browser.',
+          'Google's tag would hash email and phone before they leave the browser.',
           'Then the conversion event fires, for example:',
           '  trackEvent("booking_confirmed")  or  trackEvent("contact_form_submit")',
           'Email and phone are not added to event parameters, the data layer, or the URL.',
