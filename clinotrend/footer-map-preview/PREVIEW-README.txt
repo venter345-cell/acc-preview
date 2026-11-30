@@ -9,5 +9,5 @@ Published at:
   https://proposals.acreationc.com/clinotrend/footer-map-preview/
 
 Branch: footer-map-20261130
-Commit: 56d97e0
+Commit: b3290ec
 Source worktree: /workspace/clinotrend/footer-map-wt

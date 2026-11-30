@@ -105,7 +105,7 @@
 
     <p class="lead">Two things in this preview:</p>
     <ol>
-      <li>A compact map in the footer (about 200px tall), with a Get directions button and a short note: Gate 2, Main Terminal Building. The map does not load until you tap Show map, so it should not slow the page down.</li>
+      <li>A compact map in the footer (about 200px tall), with a Get directions button and a short note: Grand Central Airport, Gate 2, Main Terminal Building. The map does not load until you tap Show map, so it should not slow the page down.</li>
       <li>A fix for the directions links. The live site opens Google Maps with the destination <strong>Girls Fly Africa, Grand Central Airport</strong>, because the links use coordinates only, and Maps snaps to the nearest named place. Every map link on the website now uses the practice name and the verified Place ID, so Maps opens <strong>ClinoTrend Health &amp; Aviation</strong>.</li>
     </ol>
 
@@ -123,7 +123,7 @@
       </div>
       <div class="pane">
         <div class="pane-label">New footer (preview)</div>
-        <img id="img-new" src="img/new-footer-phone.webp" alt="The new footer, with a compact Show map panel, a Get directions button, and the note Gate 2, Main Terminal Building.">
+        <img id="img-new" src="img/new-footer-phone.webp" alt="The new footer, with a compact Show map panel, a Get directions button, and the note Grand Central Airport, Gate 2, Main Terminal Building.">
       </div>
     </div>
     <div class="pane" style="margin-top:12px">
@@ -157,7 +157,7 @@
     <p>The map does not send any personal data. A tap on Get directions is recorded as the existing <code>directions_click</code> event (no email or phone).</p>
 
     <footer class="foot">
-      <p>Preview host only. Branch <code>footer-map-20261130</code>, commit <code>56d97e0</code>. Built 30 Nov 2026. Not live.</p>
+      <p>Preview host only. Branch <code>footer-map-20261130</code>, commit <code>b3290ec</code>. Built 30 Nov 2026. Not live.</p>
       <p><a href="phone.html">Phone-width view</a> · <a href="site/">Site preview home</a> · <a href="site/#footer">New footer</a></p>
     </footer>
   </div>
@@ -179,8 +179,8 @@
           ? 'The live website footer on a phone, with the address and a Get directions on Google Maps text link, and no map.'
           : 'The live website footer on a desktop, with the address and a Get directions on Google Maps text link, and no map.';
         neu.alt = isPhone
-          ? 'The new footer on a phone, with a compact Show map panel, a Get directions button, and the note Gate 2, Main Terminal Building.'
-          : 'The new footer on a desktop, with a compact Show map panel, a Get directions button, and the note Gate 2, Main Terminal Building.';
+          ? 'The new footer on a phone, with a compact Show map panel, a Get directions button, and the note Grand Central Airport, Gate 2, Main Terminal Building.'
+          : 'The new footer on a desktop, with a compact Show map panel, a Get directions button, and the note Grand Central Airport, Gate 2, Main Terminal Building.';
       }
       phone.addEventListener('click', function () { set('phone'); });
       desk.addEventListener('click', function () { set('desktop'); });
