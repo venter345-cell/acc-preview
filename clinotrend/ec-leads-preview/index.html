@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Enhanced conversions preview | ClinoTrend (not live)</title>
+  <link rel="icon" href="img/logo.png">
+  <style>
+    :root {
+      --forest: #0B1E1C;
+      --ink: #14302C;
+      --mint: #1F6B4A;
+      --mint-soft: #E7F3EC;
+      --cream: #F6F8F6;
+      --paper: #FFFFFF;
+      --line: #D5E0DB;
+      --amber: #8A5A00;
+      --amber-bg: #FFF6E0;
+      --warn-bg: #FDECEC;
+      --warn: #8B1E1E;
+      --ok: #146C43;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+    a { color: var(--mint); }
+    a:hover { color: var(--forest); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 16px; }
+    header.top {
+      background: var(--forest);
+      color: #fff;
+      padding: 16px 0 20px;
+    }
+    header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+    header.top img.logo { height: 40px; width: auto; background: #fff; border-radius: 8px; padding: 4px 8px; }
+    header.top h1 { font-size: 1.15rem; margin: 0; font-weight: 700; line-height: 1.3; }
+    header.top p { margin: 4px 0 0; font-size: 0.92rem; opacity: 0.9; }
+    .badge {
+      display: inline-block;
+      background: #C8F0D4;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .notice {
+      background: var(--amber-bg);
+      color: #5C3D00;
+      border-left: 4px solid #E0A100;
+      padding: 12px 14px;
+      margin: 16px 0 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .notice strong { color: var(--amber); }
+    h2 { font-size: 1.25rem; margin: 2rem 0 0.6rem; color: var(--forest); }
+    h3 { font-size: 1.02rem; margin: 0; color: var(--forest); }
+    p.lead { font-size: 1.05rem; max-width: 46rem; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin: 8px 0 12px;
+    }
+    .btn, button.btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--forest);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:hover, button.btn:hover { border-color: var(--mint); }
+    .btn.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+    .btn.primary {
+      background: var(--mint);
+      color: #fff;
+      border-color: var(--mint);
+    }
+    .btn.primary:hover { background: var(--forest); border-color: var(--forest); }
+    .compare { margin: 0 0 28px; }
+    .compare-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px; margin: 0 0 8px;
+    }
+    .panes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .pane {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .pane-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      background: var(--mint-soft);
+      color: var(--forest);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .pane-label.live { background: #EEECEA; }
+    .frame {
+      height: 640px;
+      overflow: auto;
+      background: #fff;
+      -webkit-overflow-scrolling: touch;
+    }
+    .frame.is-phone { display: flex; justify-content: center; background: #1a2a28; }
+    .frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .frame.is-phone img { width: 390px; max-width: 100%; }
+    .frame iframe {
+      display: block;
+      width: 100%;
+      height: 640px;
+      border: 0;
+      background: #fff;
+    }
+    .frame.is-phone iframe {
+      width: 390px;
+      max-width: 100%;
+      height: 640px;
+      margin: 0 auto;
+    }
+    .links { font-size: 0.85rem; margin: 8px 0 0; }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    ul.plain { margin: 8px 0 0; padding: 0 0 0 1.15rem; }
+    ul.plain li { margin: 4px 0; }
+    .ok { color: var(--ok); font-weight: 600; }
+    .no { color: var(--warn); font-weight: 600; }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin: 10px 0 4px; }
+    input[type="text"], input[type="email"], input[type="tel"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: inherit;
+    }
+    pre.log {
+      background: var(--forest);
+      color: #E8F5EF;
+      padding: 12px 14px;
+      border-radius: 8px;
+      overflow: auto;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      min-height: 8.5rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 12px 0 0;
+    }
+    .callout {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-weight: 600;
+      margin: 12px 0 0;
+    }
+    .muted { color: #4A5C58; font-size: 0.92rem; }
+    footer.foot {
+      margin: 32px 0 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.85rem;
+      color: #4A5C58;
+    }
+    @media (max-width: 800px) {
+      .panes { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .frame, .frame iframe { height: 520px; }
+      header.top h1 { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <img class="logo" src="img/logo.png" alt="ClinoTrend">
+      <div>
+        <span class="badge">Preview only</span>
+        <h1>Enhanced conversions for leads</h1>
+        <p>Preview host only. This is not the live ClinoTrend site.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="notice"><strong>Nothing in this preview is sent to Google.</strong> The site build is flagged as a preview (IS_PREVIEW), so tags, conversion events, and user data are not transmitted. The live site at clinotrend-health.co.za is unchanged. GTM is unchanged.</p>
+
+    <p class="lead">The booking-confirmed and message-sent pages look the same as live. The change sits in the background: after someone books or sends a message, the site can pass their email and phone to Google in a hashed form, so Ads can match leads more accurately. No clinical information is included.</p>
+
+    <p class="muted">Live pages cannot be shown in a frame from this host (the live site blocks embedding). The left side is a screenshot of the current live page. The right side is the new preview, live in a frame. Open either side in a new tab if you want to scroll the full page.</p>
+
+    <section class="compare" id="booking">
+      <div class="compare-head">
+        <h2>Booking confirmed</h2>
+        <div class="toolbar" role="group" aria-label="Viewport for booking confirmed">
+          <button type="button" class="btn active" data-view="booking" data-mode="desktop">Desktop</button>
+          <button type="button" class="btn" data-view="booking" data-mode="phone">Phone width</button>
+        </div>
+      </div>
+      <div class="panes">
+        <div class="pane">
+          <div class="pane-label live"><span>Live (screenshot)</span><span>Left</span></div>
+          <div class="frame" id="booking-live">
+            <img id="booking-live-img" src="img/live-booking-confirmed-desktop.webp" alt="Live booking-confirmed page, desktop screenshot">
+          </div>
+        </div>
+        <div class="pane">
+          <div class="pane-label"><span>New preview</span><span>Right</span></div>
+          <div class="frame" id="booking-new">
+            <iframe id="booking-iframe" title="Preview booking confirmed" src="site/booking-confirmed/?service=class-2"></iframe>
+          </div>
+        </div>
+      </div>
+      <p class="links">
+        Open live: <a href="https://clinotrend-health.co.za/booking-confirmed/?service=class-2" target="_blank" rel="noopener noreferrer">clinotrend-health.co.za/booking-confirmed/</a>
+        · Open new: <a href="site/booking-confirmed/?service=class-2" target="_blank" rel="noopener noreferrer">preview booking-confirmed</a>
+      </p>
+    </section>
+
+    <section class="compare" id="message">
+      <div class="compare-head">
+        <h2>Message sent</h2>
+        <div class="toolbar" role="group" aria-label="Viewport for message sent">
+          <button type="button" class="btn active" data-view="message" data-mode="desktop">Desktop</button>
+          <button type="button" class="btn" data-view="message" data-mode="phone">Phone width</button>
+        </div>
+      </div>
+      <div class="panes">
+        <div class="pane">
+          <div class="pane-label live"><span>Live (screenshot)</span><span>Left</span></div>
+          <div class="frame" id="message-live">
+            <img id="message-live-img" src="img/live-message-sent-desktop.webp" alt="Live message-sent page, desktop screenshot">
+          </div>
+        </div>
+        <div class="pane">
+          <div class="pane-label"><span>New preview</span><span>Right</span></div>
+          <div class="frame" id="message-new">
+            <iframe id="message-iframe" title="Preview message sent" src="site/message-sent/"></iframe>
+          </div>
+        </div>
+      </div>
+      <p class="links">
+        Open live: <a href="https://clinotrend-health.co.za/message-sent/" target="_blank" rel="noopener noreferrer">clinotrend-health.co.za/message-sent/</a>
+        · Open new: <a href="site/message-sent/" target="_blank" rel="noopener noreferrer">preview message-sent</a>
+      </p>
+    </section>
+
+    <h2 id="what-is-sent">What gets sent to Google</h2>
+    <div class="panel">
+      <p>When this change is live, and only after a successful booking or contact message, the site can attach two contact fields to the conversion ping. Google hashes them before they are stored. The visible thank-you pages do not change.</p>
+      <div class="grid-2">
+        <div>
+          <h3 class="ok">Included</h3>
+          <ul class="plain">
+            <li>Email address</li>
+            <li>Phone number, in international form (for example +27…)</li>
+            <li>Hashed by Google’s tag, not shown in the page URL, and not placed in ordinary event parameters</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="no">Not included</h3>
+          <ul class="plain">
+            <li>Name</li>
+            <li>Any clinical notes or medical history</li>
+            <li>ID numbers, licence numbers, or SACAA form answers</li>
+            <li>Appointment comments or “what to bring” details</li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:12px">The existing conversion events (booking confirmed, contact form submit) stay as they are. Email and phone are still stripped from event parameters. This preview does not change GTM. After a live deploy, GTM may still need a User-Provided Data variable, and the Ads tag may still need to load on these pages, before Data manager stops showing the tag as urgent.</p>
+    </div>
+
+    <h2 id="demo">Demo: data stash and set user_data</h2>
+    <div class="panel">
+      <p>This is a walk-through of what the new site code does. It uses made-up details only. The log below is simulated in this page. <strong>IS_PREVIEW is on in the site build, so the real preview pages send nothing to Google.</strong></p>
+      <div class="grid-2">
+        <div>
+          <label for="demo-email">Demo email</label>
+          <input id="demo-email" type="email" value="demo.pilot@example.com" autocomplete="off">
+          <label for="demo-phone">Demo phone</label>
+          <input id="demo-phone" type="tel" value="+27820000000" autocomplete="off">
+          <div class="toolbar" style="margin-top:14px">
+            <button type="button" class="btn primary" id="btn-stash">1. Stash contact details</button>
+            <button type="button" class="btn primary" id="btn-apply">2. Simulate thank-you call</button>
+            <button type="button" class="btn" id="btn-reset">Reset log</button>
+          </div>
+        </div>
+        <div>
+          <p class="muted" style="margin-top:0">On the real site the stash is written to sessionStorage under the key <code>ct-ec-user</code> when the booking widget or contact form succeeds, then read on the thank-you page. The thank-you page calls <code>gtag('set', 'user_data', …)</code> and then fires the conversion event. The stash is cleared afterwards.</p>
+        </div>
+      </div>
+      <pre class="log" id="demo-log" aria-live="polite">Ready. This is a simulation. Nothing will be sent to Google.</pre>
+      <p class="callout">IS_PREVIEW: this preview sends nothing. The site pages on the right will not call Google, even if you submit a form in the preview.</p>
+    </div>
+
+    <h2>Other preview pages</h2>
+    <p>The full site preview is under <a href="site/">site/</a>. Useful starting points:</p>
+    <ul class="plain">
+      <li><a href="site/book/">Book</a></li>
+      <li><a href="site/contact/">Contact</a></li>
+      <li><a href="site/booking-confirmed/?service=class-2">Booking confirmed</a></li>
+      <li><a href="site/message-sent/">Message sent</a></li>
+      <li><a href="phone.html">Phone-width view of this explainer</a></li>
+    </ul>
+
+    <footer class="foot">
+      <p>ClinoTrend enhanced conversions preview, 30 Nov 2026. Hosted on proposals.acreationc.com for review only. Site branch <code>enhanced-conversions-leads-20261130</code>, commit 70a5c02, based on the current live site. Do not treat this URL as the public practice site.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var shots = {
+        booking: {
+          desktop: { src: 'img/live-booking-confirmed-desktop.webp', alt: 'Live booking-confirmed page, desktop screenshot' },
+          phone: { src: 'img/live-booking-confirmed-phone.webp', alt: 'Live booking-confirmed page, phone screenshot' }
+        },
+        message: {
+          desktop: { src: 'img/live-message-sent-desktop.webp', alt: 'Live message-sent page, desktop screenshot' },
+          phone: { src: 'img/live-message-sent-phone.webp', alt: 'Live message-sent page, phone screenshot' }
+        }
+      };
+
+      function setMode(view, mode) {
+        var img = document.getElementById(view + '-live-img');
+        var liveFrame = document.getElementById(view + '-live');
+        var newFrame = document.getElementById(view + '-new');
+        var iframe = document.getElementById(view + '-iframe');
+        var shot = shots[view][mode];
+        if (img && shot) {
+          img.src = shot.src;
+          img.alt = shot.alt;
+        }
+        if (liveFrame) liveFrame.classList.toggle('is-phone', mode === 'phone');
+        if (newFrame) newFrame.classList.toggle('is-phone', mode === 'phone');
+        document.querySelectorAll('[data-view="' + view + '"]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
+        });
+        if (iframe) {
+          // Keep the preview page, just restyle the frame. No reload needed.
+          iframe.style.width = mode === 'phone' ? '390px' : '100%';
+        }
+      }
+
+      document.querySelectorAll('[data-view]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setMode(btn.getAttribute('data-view'), btn.getAttribute('data-mode'));
+        });
+      });
+
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        setMode('booking', 'phone');
+        setMode('message', 'phone');
+      }
+
+      var logEl = document.getElementById('demo-log');
+      var stash = null;
+
+      function log(lines) {
+        logEl.textContent = lines.join('\n');
+      }
+
+      function resetLog() {
+        stash = null;
+        log(['Ready. This is a simulation. Nothing will be sent to Google.']);
+      }
+
+      document.getElementById('btn-reset').addEventListener('click', resetLog);
+
+      document.getElementById('btn-stash').addEventListener('click', function () {
+        var email = (document.getElementById('demo-email').value || '').trim();
+        var phone = (document.getElementById('demo-phone').value || '').trim();
+        if (!email && !phone) {
+          log(['No email or phone entered. The live code would stash nothing.']);
+          return;
+        }
+        stash = {};
+        if (email) stash.email = email;
+        if (phone) stash.phone_number = phone;
+        log([
+          'SIMULATED sessionStorage.setItem("ct-ec-user", …)',
+          JSON.stringify(stash, null, 2),
+          '',
+          'Only email and phone are stored, and only in this browser tab.',
+          'Name, notes, and clinical fields are not written to the stash.',
+          'IS_PREVIEW is on: the real preview site does not send this to Google.'
+        ]);
+      });
+
+      document.getElementById('btn-apply').addEventListener('click', function () {
+        if (!stash) {
+          log([
+            'No stash yet. On the real site this means the thank-you page would fire the',
+            'conversion event without user_data (for example if someone opened the page directly).',
+            '',
+            'Press “1. Stash contact details” first to see the set user_data call.'
+          ]);
+          return;
+        }
+        var payload = stash;
+        stash = null;
+        log([
+          'Thank-you page loaded (simulated).',
+          '',
+          'gtag("set", "user_data", ' + JSON.stringify(payload) + ')',
+          '',
+          'Google’s tag would hash email and phone before they leave the browser.',
+          'Then the conversion event fires, for example:',
+          '  trackEvent("booking_confirmed")  or  trackEvent("contact_form_submit")',
+          'Email and phone are not added to event parameters, the data layer, or the URL.',
+          '',
+          'sessionStorage.removeItem("ct-ec-user")',
+          '',
+          'IS_PREVIEW is on in this build. The call above is a demo log only.',
+          'Nothing was sent to Google from this page or from the preview site.'
+        ]);
+      });
+    })();
+  </script>
+</body>
+</html>
