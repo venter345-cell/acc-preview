@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Footer map preview | ClinoTrend (not live)</title>
+  <link rel="icon" href="img/logo.png">
+  <style>
+    :root {
+      --forest: #0B1E1C;
+      --ink: #14302C;
+      --mint: #1F6B4A;
+      --mint-soft: #E7F3EC;
+      --cream: #F6F8F6;
+      --paper: #FFFFFF;
+      --line: #D5E0DB;
+      --amber: #8A5A00;
+      --amber-bg: #FFF6E0;
+      --ok: #146C43;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+    a { color: var(--mint); }
+    a:hover { color: var(--forest); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 16px; }
+    header.top { background: var(--forest); color: #fff; padding: 16px 0 20px; }
+    header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+    header.top img.logo { height: 40px; width: auto; background: #fff; border-radius: 8px; padding: 4px 8px; }
+    header.top h1 { font-size: 1.15rem; margin: 0; font-weight: 700; line-height: 1.3; }
+    header.top p { margin: 4px 0 0; font-size: 0.92rem; opacity: 0.9; }
+    .badge {
+      display: inline-block; background: #C8F0D4; color: var(--forest);
+      font-weight: 700; font-size: 0.72rem; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 999px;
+    }
+    .notice {
+      background: var(--amber-bg); color: #5C3D00;
+      border-left: 4px solid #E0A100; padding: 12px 14px; margin: 16px 0 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .notice strong { color: var(--amber); }
+    h2 { font-size: 1.25rem; margin: 2rem 0 0.6rem; color: var(--forest); }
+    h3 { font-size: 1.02rem; margin: 0; color: var(--forest); }
+    p.lead { font-size: 1.05rem; max-width: 46rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 12px; }
+    .btn, button.btn {
+      appearance: none; border: 1px solid var(--line); background: var(--paper);
+      color: var(--forest); padding: 8px 12px; border-radius: 8px;
+      font: inherit; font-weight: 600; font-size: 0.92rem; cursor: pointer;
+      text-decoration: none; display: inline-block;
+    }
+    .btn:hover, button.btn:hover { border-color: var(--mint); }
+    .btn.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .btn.primary { background: var(--mint); color: #fff; border-color: var(--mint); }
+    .btn.primary:hover { background: var(--forest); border-color: var(--forest); }
+    .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pane { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0; }
+    .pane-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 8px 12px; background: var(--mint-soft); color: var(--forest);
+    }
+    .pane img { display: block; width: 100%; height: auto; background: #0B1E1C; }
+    .ok { color: var(--ok); font-weight: 700; }
+    ol.test { padding-left: 1.2rem; }
+    ol.test li { margin: 0.55rem 0; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+    code, .url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem; word-break: break-all; color: #333;
+    }
+    footer.foot { margin: 32px 0 16px; font-size: 0.88rem; color: #4a5f5a; }
+    @media (max-width: 800px) {
+      .panes { grid-template-columns: 1fr; }
+      body { font-size: 17px; }
+      .wrap { padding: 12px; }
+      header.top h1 { font-size: 1.08rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <img class="logo" src="img/logo.png" alt="ClinoTrend" width="120" height="39">
+      <div>
+        <p><span class="badge">Preview only</span></p>
+        <h1>Footer map, and a fix for the directions link</h1>
+        <p>Not the live site. Nothing has been changed on clinotrend-health.co.za.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="notice">
+      <strong>Preview only.</strong> Look this over on your phone, tap the test links, and say if you want it to go live.
+      The live site still uses the old directions link.
+    </div>
+
+    <p class="lead">Two things in this preview:</p>
+    <ol>
+      <li>A compact map in the footer (about 200px tall), with a Get directions button and a short note: Gate 2, Main Terminal Building. The map does not load until you tap Show map, so it should not slow the page down.</li>
+      <li>A fix for the directions links. The live site opens Google Maps with the destination <strong>Girls Fly Africa, Grand Central Airport</strong>, because the links use coordinates only, and Maps snaps to the nearest named place. Every map link on the website now uses the practice name and the verified Place ID, so Maps opens <strong>ClinoTrend Health &amp; Aviation</strong>.</li>
+    </ol>
+
+    <h2>Live footer and new footer</h2>
+    <p>The live site cannot be shown in a frame from this host, so the left side is a screenshot. The right side is also a screenshot, so you can compare them on your phone. Under that you can open the new footer and tap it.</p>
+    <div class="toolbar">
+      <button type="button" class="btn active" id="btn-phone" aria-pressed="true">Phone</button>
+      <button type="button" class="btn" id="btn-desktop" aria-pressed="false">Desktop</button>
+      <a class="btn primary" href="site/#footer">Open the new footer</a>
+    </div>
+    <div class="panes">
+      <div class="pane">
+        <div class="pane-label">Live footer (today)</div>
+        <img id="img-live" src="img/live-footer-phone.webp" alt="The live website footer, with the address and a Get directions on Google Maps text link, and no map.">
+      </div>
+      <div class="pane">
+        <div class="pane-label">New footer (preview)</div>
+        <img id="img-new" src="img/new-footer-phone.webp" alt="The new footer, with a compact Show map panel, a Get directions button, and the note Gate 2, Main Terminal Building.">
+      </div>
+    </div>
+    <div class="pane" style="margin-top:12px">
+      <div class="pane-label">New footer after you tap Show map</div>
+      <img src="img/new-footer-phone-map.webp" alt="The new footer with the map loaded. The pin is labelled ClinoTrend Health and Aviation.">
+    </div>
+
+    <h2>Tap these on your phone</h2>
+    <p>Each new link should open or show <span class="ok">ClinoTrend Health &amp; Aviation</span>, not Girls Fly Africa.</p>
+    <div class="card">
+      <h3>1. The two Google Maps links, side by side</h3>
+      <ol class="test">
+        <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=-25.98926%2C28.140795" target="_blank" rel="noopener noreferrer">Live directions link (today)</a>: this is what the live site uses. It currently opens Girls Fly Africa.</li>
+        <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=ClinoTrend%20Health%20%26%20Aviation%2C%20Grand%20Central%20Airport%2C%20Midrand&amp;destination_place_id=ChIJXZyHgNFvlR4RMGuy0SF-Cbk" target="_blank" rel="noopener noreferrer">New directions link</a>: this should open ClinoTrend Health &amp; Aviation at Gate 2, Grand Central Airport, Midrand.</li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=ClinoTrend%20Health%20%26%20Aviation&amp;query_place_id=ChIJXZyHgNFvlR4RMGuy0SF-Cbk" target="_blank" rel="noopener noreferrer">New place link</a>: the Maps listing itself, used in the page schema.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>2. The same links on the preview pages</h3>
+      <ol class="test">
+        <li><a href="site/#footer">Preview home, jump to the footer</a>. Tap Show map (the pin should read ClinoTrend Health &amp; Aviation), then Get directions.</li>
+        <li>On that same page, also tap the header map pin, the text link "Get directions on Google Maps" in the footer, and the green Get directions button on the home page (above the footer).</li>
+        <li><a href="site/contact/">Contact page</a>. Tap Get directions on Google Maps, and Show map on the larger contact map.</li>
+        <li><a href="site/booking-confirmed/">Booking confirmed page</a>. Tap Get directions.</li>
+        <li><a href="site/aviation-medicals/midrand/">Midrand aviation medicals page</a>. Tap Open directions on Google Maps.</li>
+      </ol>
+    </div>
+
+    <h2>What was not changed</h2>
+    <p>Booking confirmation and reminder emails in aCc still use the custom value <code>map_link</code>, which is the old coordinate directions link. That is the same Girls Fly Africa problem, but it is not part of this website change. Google Business Profile was not edited. Say if you want the email link updated too.</p>
+    <p>The map does not send any personal data. A tap on Get directions is recorded as the existing <code>directions_click</code> event (no email or phone).</p>
+
+    <footer class="foot">
+      <p>Preview host only. Branch <code>footer-map-20261130</code>, commit <code>56d97e0</code>. Built 30 Nov 2026. Not live.</p>
+      <p><a href="phone.html">Phone-width view</a> · <a href="site/">Site preview home</a> · <a href="site/#footer">New footer</a></p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var phone = document.getElementById('btn-phone');
+      var desk = document.getElementById('btn-desktop');
+      var live = document.getElementById('img-live');
+      var neu = document.getElementById('img-new');
+      function set(mode) {
+        var isPhone = mode === 'phone';
+        phone.classList.toggle('active', isPhone);
+        desk.classList.toggle('active', !isPhone);
+        phone.setAttribute('aria-pressed', isPhone ? 'true' : 'false');
+        desk.setAttribute('aria-pressed', isPhone ? 'false' : 'true');
+        live.src = isPhone ? 'img/live-footer-phone.webp' : 'img/live-footer-desktop.webp';
+        neu.src = isPhone ? 'img/new-footer-phone.webp' : 'img/new-footer-desktop.webp';
+        live.alt = isPhone
+          ? 'The live website footer on a phone, with the address and a Get directions on Google Maps text link, and no map.'
+          : 'The live website footer on a desktop, with the address and a Get directions on Google Maps text link, and no map.';
+        neu.alt = isPhone
+          ? 'The new footer on a phone, with a compact Show map panel, a Get directions button, and the note Gate 2, Main Terminal Building.'
+          : 'The new footer on a desktop, with a compact Show map panel, a Get directions button, and the note Gate 2, Main Terminal Building.';
+      }
+      phone.addEventListener('click', function () { set('phone'); });
+      desk.addEventListener('click', function () { set('desktop'); });
+    })();
+  </script>
+</body>
+</html>
