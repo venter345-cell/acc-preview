@@ -61,6 +61,10 @@ svg .c{font:500 11.5px Inter,sans-serif;fill:#4a5160}
 .snap li{margin-bottom:6px}
 footer{margin-top:30px;background:var(--ink);color:#e6e8ee;padding:20px 0 28px;font-size:13px}
 footer a{color:#fff}
+.qr{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:22px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:16px}
+.qr img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.qr p{margin:0;max-width:34rem}
+@media (max-width:700px){.qr{grid-template-columns:1fr;gap:14px;padding:12px}}
 @media (max-width:700px){
  body{font-size:16px}
  .two{grid-template-columns:1fr}
@@ -156,6 +160,14 @@ footer a{color:#fff}
 <section id="clarity">
  <h2>How visitors use the site (Microsoft Clarity)</h2>
  <p>Latest read, 30 days to 19 Nov: 61% of visits were on a phone, 0% rage clicks (repeated frustrated taps) and a Clarity performance score of 91. No newer figures yet: the next read needs a data export to be switched on in the ClinoTrend Clarity project.</p>
+</section>
+
+<section id="qr-review">
+ <h2>QR review stand for reception</h2>
+ <div class="qr">
+  <img src="qr-review-desk-stand.webp" width="800" height="566" loading="lazy" alt="ClinoTrend desk stand with a QR code and the words Tell us how your visit went, scan to leave an honest Google review">
+  <p>Print this QR stand and keep it at reception. Patients who would like to share their experience can scan it with their phone camera and leave a Google review of the practice.</p>
+ </div>
 </section>
 
 <section id="next" class="next">
