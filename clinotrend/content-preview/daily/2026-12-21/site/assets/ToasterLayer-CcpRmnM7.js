@@ -1,0 +1,1 @@
+import{j as o}from"./index-CQfu7AMS.js";import{Toaster as r}from"./index-D-eFWL4h.js";function a(){return o.jsx(r,{position:"top-right",toastOptions:{style:{background:"#0B1E1C",border:"1px solid rgba(255,255,255,0.1)",color:"#fff"}}})}export{a as default};
