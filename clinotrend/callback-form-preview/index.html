@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>ClinoTrend: callback lead form, live vs new | Ads Creation Centre</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.45 Inter,system-ui,-apple-system,sans-serif;color:#0B1E1C;background:#eef4f2;height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
+header{background:#0B1E1C;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+header h1{font:800 14px Montserrat,Inter,sans-serif;margin-right:4px}
+.grp{display:flex;gap:4px;flex-wrap:wrap}
+.grp button{border:1px solid #2DD4A6;background:transparent;color:#dff7f0;border-radius:999px;padding:5px 10px;font:600 12px Inter,sans-serif;cursor:pointer;min-height:32px}
+.grp button.on{background:#2DD4A6;color:#0B1E1C}
+.cap{background:#fff;border-bottom:1px solid #cfe1dc;padding:8px 14px;font-size:13px;max-height:24vh;overflow:auto}
+.cap ul{margin:3px 0 3px 18px}
+.cap details summary{cursor:pointer;font-weight:700}
+.mob-bar{display:none;background:#132e2b;padding:6px 10px;gap:6px;align-items:center;justify-content:center}
+.mob-bar button{flex:1;max-width:130px;border:1px solid #2DD4A6;background:transparent;color:#dff7f0;border-radius:8px;padding:6px 8px;font:600 12px Inter,sans-serif;cursor:pointer}
+.mob-bar button.on{background:#2DD4A6;color:#0B1E1C}
+main{flex:1;min-height:0;position:relative}
+.pane{display:none;position:absolute;inset:0;grid-template-columns:1fr 1fr}
+.pane.on{display:grid}
+.half{overflow:hidden;position:relative;border-right:3px solid #0B1E1C;background:#fff;display:flex;flex-direction:column;min-height:0;min-width:0}
+.half.new{border-right:0}
+.tag{padding:6px 10px;font-size:12px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0}
+.tag span{min-width:0;overflow-wrap:anywhere}
+.tag a{color:#fff;text-decoration:underline;font-weight:600;white-space:nowrap}
+.live .tag{background:#b91c1c}
+.new .tag{background:#047857}
+iframe{flex:1;width:100%;height:100%;border:0;background:#fff;min-width:0}
+@media (max-width:820px){
+  .mob-bar{display:flex}
+  body.m-new .pane.on{grid-template-columns:1fr}
+  body.m-new .half.live{display:none}
+  body.m-live .pane.on{grid-template-columns:1fr}
+  body.m-live .half.new{display:none}
+  body.m-split .pane.on{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .half{border-right:0;border-bottom:3px solid #0B1E1C}
+  .half.new{border-bottom:0}
+  .cap{max-height:20vh}
+}
+</style>
+</head>
+<body class="m-new">
+<header>
+  <h1>ClinoTrend: callback lead form</h1>
+  <div class="grp" id="tabs">
+    <button data-p="book" class="on">Booking page</button>
+    <button data-p="c2">Class 2 ads page</button>
+    <button data-p="thanks">Thank you page</button>
+    <button data-p="cbpage">Call back page</button>
+    <button data-p="home">Home</button>
+  </div>
+  <span style="font-size:12px;color:#cfeee6">Left: current live site (31 Dec 2026). Right: new preview for sign-off. Preview only, the form sends nothing.</span>
+</header>
+<div class="mob-bar" id="mobBar">
+  <button data-m="m-live">Live</button>
+  <button data-m="m-new" class="on">New</button>
+  <button data-m="m-split">Split</button>
+</div>
+<div class="cap" id="cap"></div>
+<main>
+  <section class="pane on" id="p-book">
+    <div class="half live"><div class="tag"><span>LIVE NOW: /book/</span><a href="https://clinotrend-health.co.za/book/" target="_blank" rel="noopener">Open live</a></div><iframe data-src="live/book/" title="Live booking page"></iframe></div>
+    <div class="half new"><div class="tag"><span>NEW: /book/ with callback form at the top</span><a href="site/book/" target="_blank" rel="noopener">Open full page</a></div><iframe data-src="site/book/" title="New booking page"></iframe></div>
+  </section>
+  <section class="pane" id="p-c2">
+    <div class="half live"><div class="tag"><span>LIVE NOW: /book-class-2-medical/ (call back form at the bottom)</span><a href="https://clinotrend-health.co.za/book-class-2-medical/" target="_blank" rel="noopener">Open live</a></div><iframe data-src="live/book-class-2-medical/" title="Live Class 2 ads page"></iframe></div>
+    <div class="half new"><div class="tag"><span>NEW: /book-class-2-medical/ with callback form under the hero</span><a href="site/book-class-2-medical/" target="_blank" rel="noopener">Open full page</a></div><iframe data-src="site/book-class-2-medical/" title="New Class 2 ads page"></iframe></div>
+  </section>
+  <section class="pane" id="p-thanks">
+    <div class="half live"><div class="tag"><span>LIVE NOW: /class-2-enquiry-sent/ (closest existing thank you page)</span><a href="https://clinotrend-health.co.za/class-2-enquiry-sent/" target="_blank" rel="noopener">Open live</a></div><iframe data-src="live/class-2-enquiry-sent/" title="Live Class 2 enquiry thank you page"></iframe></div>
+    <div class="half new"><div class="tag"><span>NEW: /callback-requested/</span><a href="site/callback-requested/?preview=1" target="_blank" rel="noopener">Open full page</a></div><iframe data-src="site/callback-requested/?preview=1" title="New callback thank you page"></iframe></div>
+  </section>
+  <section class="pane" id="p-cbpage">
+    <div class="half live"><div class="tag"><span>LIVE NOW: no standalone call back page</span><a href="https://clinotrend-health.co.za/contact/" target="_blank" rel="noopener">Open live contact page</a></div><iframe data-src="live/book/" title="Live booking page"></iframe></div>
+    <div class="half new"><div class="tag"><span>NEW: /request-callback/</span><a href="site/request-callback/" target="_blank" rel="noopener">Open full page</a></div><iframe data-src="site/request-callback/" title="New call back page"></iframe></div>
+  </section>
+  <section class="pane" id="p-home">
+    <div class="half live"><div class="tag"><span>LIVE NOW: Home</span><a href="https://clinotrend-health.co.za/" target="_blank" rel="noopener">Open live</a></div><iframe data-src="live/" title="Live home page"></iframe></div>
+    <div class="half new"><div class="tag"><span>NEW: Home with a "Prefer a call back?" link under the hero buttons</span><a href="site/" target="_blank" rel="noopener">Open full page</a></div><iframe data-src="site/" title="New home page"></iframe></div>
+  </section>
+</main>
+<script>
+var CAP = {
+  book: '<details open><summary>Booking page: callback form first</summary><ul><li>New short form at the top of /book/, before the service choice: name, mobile number, email, optional medical type, and a consent tick that is not pre-ticked.</li><li>Reception phones the person to arrange the booking within one working day. After sending, the thank you page also offers "Pick a time now".</li><li>The online calendar stays as it is. Once a service is chosen, the form moves out of the way.</li><li>Try it: fill in the form on the right and send it. Nothing is sent and no lead is created.</li></ul></details>',
+  c2: '<details open><summary>Class 2 ads landing page</summary><ul><li>Most Google Ads clicks land here. The old call back form sat at the bottom of the page. The new callback form sits straight under the hero, with Class 2 preselected.</li><li>The old form had no consent tick. The new one asks for explicit consent and links to the privacy notice.</li></ul></details>',
+  thanks: '<details open><summary>Thank you page /callback-requested/</summary><ul><li>Two choices: "Pick a time now" opens the matching online calendar, or "Wait for our call": reception phones within one working day.</li><li>This page load records the lead in GA4 (generate_lead) once per visit, and sends the Google Ads lead conversion once its label exists.</li></ul></details>',
+  cbpage: '<details open><summary>Standalone call back page /request-callback/</summary><ul><li>A page that holds only the callback form, for links from the home page, emails or ads. Hidden from search engines.</li></ul></details>',
+  home: '<details open><summary>Home page</summary><ul><li>Adds one line under the hero buttons: "Prefer a call back? Leave your details". It opens /request-callback/.</li></ul></details>'
+};
+function loadFrames(p){ document.querySelectorAll('#p-' + p + ' iframe').forEach(function(f){ if (!f.src && f.dataset.src) f.src = f.dataset.src; }); }
+function show(p){
+  document.querySelectorAll('.pane').forEach(function(x){ x.classList.toggle('on', x.id === 'p-' + p); });
+  document.querySelectorAll('#tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.p === p); });
+  document.getElementById('cap').innerHTML = CAP[p];
+  loadFrames(p);
+  history.replaceState(null, '', '#' + p);
+}
+document.querySelectorAll('#tabs button').forEach(function(b){ b.onclick = function(){ show(b.dataset.p); }; });
+document.querySelectorAll('#mobBar button').forEach(function(b){
+  b.onclick = function(){
+    document.body.classList.remove('m-live','m-new','m-split');
+    document.body.classList.add(b.dataset.m);
+    document.querySelectorAll('#mobBar button').forEach(function(x){ x.classList.toggle('on', x === b); });
+  };
+});
+var init = (location.hash || '#book').slice(1);
+show(init in CAP ? init : 'book');
+</script>
+</body>
+</html>
